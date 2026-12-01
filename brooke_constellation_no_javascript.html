@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d24">
+<title>In the Vastness of the Universe</title>
+<style>
+:root{--gold:#e7adad;--cream:#fff3f1;--muted:#c4cde4;--night:#07142f;--rose:#d99a9e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 28%,#244879 0%,#102b50 38%,#091a35 72%,#050e20 100%);overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:56px 22px 80px}
+.hero{text-align:center;min-height:340px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:10px Arial,sans-serif;color:#d9c18c}
+h1{font-size:clamp(38px,7vw,72px);font-weight:normal;line-height:1.05;margin:20px 0 14px;text-shadow:0 0 28px #e7adad55}
+.subtitle{max-width:570px;color:var(--muted);font-size:17px;line-height:1.7;margin:0 auto}
+.hint{font:11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d9c18c;margin-top:34px}
+.constellation-wrap{position:relative;max-width:850px;margin:0 auto 20px;padding:18px 0 8px}
+svg#constellation{width:100%;height:auto;display:block;overflow:visible}
+.star{cursor:pointer;outline:none}.star-link{cursor:pointer;text-decoration:none}.star-link:focus .core,.star-link:hover .core{r:8}.star-link:focus .halo,.star-link:hover .halo{opacity:.55}.back{display:inline-block;margin-top:24px;color:#e7adad;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.message-card{scroll-margin-top:24px}
+.star circle.core{fill:#ffe9e8;filter:drop-shadow(0 0 7px #ffe0df) drop-shadow(0 0 16px #d99a9e);transition:all .25s}
+.star circle.halo{fill:#d99a9e;opacity:.18;transition:all .25s}
+.star:hover circle.halo,.star:focus circle.halo{opacity:.35;r:20}
+.star.opened circle.core{fill:#fff7f6}
+.star.opened circle.halo{opacity:.42}
+.star text{font:12px Arial,sans-serif;fill:#d9d8e8;letter-spacing:.06em;pointer-events:none}
+.constellation-line{stroke:#d99a9e;stroke-width:1.35;opacity:.48;stroke-dasharray:3 7}
+.progress{text-align:center;color:var(--muted);font:12px Arial,sans-serif;letter-spacing:.12em;margin:14px 0 42px}
+.progress strong{color:var(--gold);font-weight:normal}
+.card{max-width:680px;margin:0 auto 34px;padding:34px 28px;border:1px solid #d9c18c44;background:linear-gradient(135deg,#1d3c63ed,#102746f2);box-shadow:0 20px 70px #0005;border-radius:4px;text-align:center;min-height:210px}
+.message-card{display:none}.card .number{font:10px Arial,sans-serif;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.card h2{font-weight:normal;font-size:30px;margin:13px 0;color:#fff1cf}
+.card p{font-size:17px;line-height:1.85;color:#e0e2ee;margin:0;white-space:pre-line}
+.card .placeholder{color:#aab2ce;font-style:italic}
+.final{display:block;max-width:760px;margin:65px auto 0;padding:48px 34px;border:1px solid #d9c18c88;background:linear-gradient(160deg,#24476ff5,#102744f7);box-shadow:0 0 70px #e7adad25;text-align:center}
+.final.show{display:block;animation:appear 1.2s ease both}
+.card-flash{animation:cardFlash .55s ease}
+@keyframes cardFlash{0%{border-color:#e7adad;box-shadow:0 0 28px #e7adad55}100%{border-color:#d99a9e44;box-shadow:0 20px 70px #0005}}
+.final h2{font-size:clamp(30px,5vw,48px);font-weight:normal;color:#ffe8b4;margin:0 0 25px}
+.final p{font-size:17px;line-height:2;color:#f0e9df;text-align:left;white-space:pre-line}
+.signature{font-style:italic;color:var(--gold);font-size:21px;margin-top:28px;text-align:right}
+footer{text-align:center;color:#858eaf;font:10px Arial,sans-serif;letter-spacing:.18em;margin-top:75px}
+@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){main{padding:35px 14px 60px}.hero{min-height:300px}.card{padding:28px 20px}.card p,.final p{font-size:16px}.constellation-wrap{margin-left:-7px;margin-right:-7px}.star text{font-size:11px}}
+
+#reading-room{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:22px;background:radial-gradient(circle at center,#244879ee 0%,#07142ff7 72%);backdrop-filter:blur(9px)}
+#reading-room.active{display:grid;animation:roomIn .55s ease both}
+.reading-panel{width:min(680px,100%);max-height:88vh;overflow:auto;position:relative;padding:36px 26px 28px;border:1px solid #d99a9e99;background:linear-gradient(145deg,#1d416c,#0b1d3b);box-shadow:0 0 55px #d99a9e35,0 25px 90px #0009;text-align:center}
+.reading-panel h2{font-weight:normal;font-size:clamp(29px,6vw,42px);color:#ffe8d0;margin:14px 0}
+.reading-panel p{font-size:17px;line-height:1.9;color:#f1eaf0;white-space:pre-line;text-align:left}
+.reading-panel .number{font:10px Arial,sans-serif;letter-spacing:.22em;color:#e7c6a5}
+.reading-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.reading-actions button{min-height:48px;padding:12px 20px;border:1px solid #e7adad;color:#fff4ef;background:#7b5365;font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.reading-actions button:disabled{opacity:.45;cursor:default}
+#read-confirm{background:#d99a9e;color:#17152a;border-color:#f2c7c6}
+#burst{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden}
+.burst-star{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff4d8;box-shadow:0 0 9px 3px #e7adad;animation:burst 1.15s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.2);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+@keyframes roomIn{0%{opacity:0;transform:scale(.86) rotate(-3deg);filter:blur(8px)}55%{transform:scale(1.025) rotate(1deg);filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(0)}}
+#final-gate{display:none;text-align:center;margin:28px auto 0;color:#f6dfd5;font:11px Arial,sans-serif;letter-spacing:.16em}
+#final-gate.ready{display:block;animation:appear 1s ease both}
+#final-gate button{display:block;margin:18px auto 0;padding:15px 24px;background:linear-gradient(110deg,#d99a9e,#f0d4bd);border:0;color:#14213d;font:12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.final{display:none;opacity:0}
+.final.unlocked{display:block}
+.final.transcend{animation:transcend 2.4s cubic-bezier(.16,.8,.2,1) both}
+@keyframes transcend{0%{opacity:0;transform:scale(.72) translateY(60px);filter:blur(16px);box-shadow:0 0 0 transparent}35%{opacity:1;filter:blur(0);box-shadow:0 0 100px #e7adad88}65%{transform:scale(1.035);box-shadow:0 0 150px #f5d8bd99}100%{opacity:1;transform:scale(1);filter:blur(0);box-shadow:0 0 80px #e7adad44}}
+.star-link.read .core{fill:#ffe6b0;filter:drop-shadow(0 0 12px #fff0b5) drop-shadow(0 0 22px #e7adad)}
+.star-link.read .halo{opacity:.55}
+.progress strong{color:#ffe6b0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* CSS-only interaction: no scripts, libraries, or network calls. */
+.message-card{display:none;position:relative;overflow:hidden;scroll-margin-top:22px}
+.message-card:target{display:block;animation:starWhirl .95s cubic-bezier(.2,.8,.2,1) both}
+.message-card:target::before{content:"✦　·　✧　　✦　·　✧";position:absolute;inset:12px auto auto 50%;white-space:nowrap;color:#f7d9bd;letter-spacing:.5em;opacity:0;pointer-events:none;animation:starDust 1.5s ease-out both}
+@keyframes starWhirl{0%{opacity:0;transform:perspective(700px) rotateY(-65deg) rotateZ(-14deg) scale(.62);filter:blur(9px)}55%{opacity:1;transform:perspective(700px) rotateY(12deg) rotateZ(3deg) scale(1.035);filter:blur(0)}100%{transform:perspective(700px) rotateY(0) rotateZ(0) scale(1)}}
+@keyframes starDust{0%{opacity:0;transform:translate(-50%,-10px) rotate(-100deg) scale(.3)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,90px) rotate(220deg) scale(1.5)}}
+.read-check{display:block;margin:26px auto 0;color:#f7e5dc;font:12px Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
+.read-check input{appearance:none;display:inline-grid;place-items:center;width:22px;height:22px;margin:0 9px -6px 0;border:1px solid #e7adad;border-radius:50%;background:#102746;cursor:pointer}
+.read-check input:checked{background:#f0c9b7;box-shadow:0 0 18px #f0c9b7}
+.read-check input:checked::after{content:"✦";color:#102746;font-size:14px}
+.message-card .back{margin-top:25px}
+.star-link:focus .core,.star-link:hover .core{r:8}
+/* Visited/read state is stored by the native checkbox while the page remains open. */
+body:has(#read1:checked) .star-link[href="#message1"] .core,
+body:has(#read2:checked) .star-link[href="#message2"] .core,
+body:has(#read3:checked) .star-link[href="#message3"] .core,
+body:has(#read4:checked) .star-link[href="#message4"] .core,
+body:has(#read5:checked) .star-link[href="#message5"] .core,
+body:has(#read6:checked) .star-link[href="#message6"] .core,
+body:has(#read7:checked) .star-link[href="#message7"] .core,
+body:has(#read8:checked) .star-link[href="#message8"] .core,
+body:has(#read9:checked) .star-link[href="#message9"] .core,
+body:has(#read10:checked) .star-link[href="#message10"] .core,
+body:has(#read11:checked) .star-link[href="#message11"] .core,
+body:has(#read12:checked) .star-link[href="#message12"] .core{fill:#ffe6b0;filter:drop-shadow(0 0 12px #fff0b5) drop-shadow(0 0 22px #e7adad)}
+.final{display:none;opacity:0}
+body:has(#read1:checked):has(#read2:checked):has(#read3:checked):has(#read4:checked):has(#read5:checked):has(#read6:checked):has(#read7:checked):has(#read8:checked):has(#read9:checked):has(#read10:checked):has(#read11:checked):has(#read12:checked) .final{display:block;animation:finalAscend 3s cubic-bezier(.16,.8,.2,1) both}
+@keyframes finalAscend{0%{opacity:0;transform:scale(.65) translateY(90px) rotateX(35deg);filter:blur(18px);box-shadow:0 0 0 transparent}30%{opacity:1;filter:blur(0);box-shadow:0 0 100px #e7adad99}60%{transform:scale(1.04) translateY(-8px);box-shadow:0 0 170px #f5d8bdcc}100%{opacity:1;transform:scale(1);filter:blur(0);box-shadow:0 0 90px #e7adad66}}
+.final::before{content:"✧　✦　✧　✦　✧";display:block;color:#ffe6b0;letter-spacing:.8em;font-size:20px;margin-bottom:26px;animation:starFloat 3s ease-in-out infinite alternate}
+@keyframes starFloat{from{transform:translateY(0) rotate(-3deg);opacity:.55}to{transform:translateY(-12px) rotate(3deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+
+<h2 id="reading-title">The beginning</h2>
+    <p id="reading-text"></p>
+    <div class="reading-actions">
+      <button id="read-confirm" type="button">I've read this star</button>
+      <button id="close-reading" type="button">Return to the sky</button>
+    </div>
+  </article>
+</div>
+
+<canvas id="sky"></canvas>
+<main>
+<section class="hero">
+  <div class="eyebrow">A little universe, made for you</div>
+  <h1>In the Vastness<br>of the Universe</h1>
+  <p class="subtitle">Somewhere among all the stars, in all the galaxies and all the endless possibilities, I found you. Each star holds a little piece of the reason why.</p>
+  <div class="hint">Tap a glowing star · read it · mark it complete</div>
+</section>
+
+<div class="constellation-wrap">
+<svg id="constellation" viewBox="0 0 800 440" role="group" aria-label="A constellation of twelve stars; tap one to read its message">
+ <g class="constellation-line" fill="none">
+  <path d="M95 205 L175 95 L285 145 L390 65 L510 125 L650 75"/>
+  <path d="M95 205 L205 315 L335 265 L455 350 L590 270 L705 330"/>
+  <path d="M175 95 L205 315 M285 145 L335 265 M390 65 L455 350 M510 125 L590 270 M650 75 L705 330"/>
+ </g>
+ <a href="#message1" class="star-link" aria-label="Open The beginning"><g class="star"><circle class="halo" cx="95" cy="205" r="17"/><circle class="core" cx="95" cy="205" r="5"/><text x="95" y="232" text-anchor="middle">I. BEGINNING</text></g></a>
+ <a href="#message2" class="star-link" aria-label="Open Her eyes"><g class="star"><circle class="halo" cx="175" cy="95" r="17"/><circle class="core" cx="175" cy="95" r="5"/><text x="175" y="122" text-anchor="middle">II. HER EYES</text></g></a>
+ <a href="#message3" class="star-link" aria-label="Open Her soul"><g class="star"><circle class="halo" cx="285" cy="145" r="17"/><circle class="core" cx="285" cy="145" r="5"/><text x="285" y="172" text-anchor="middle">III. HER SOUL</text></g></a>
+ <a href="#message4" class="star-link" aria-label="Open Her laugh"><g class="star"><circle class="halo" cx="390" cy="65" r="17"/><circle class="core" cx="390" cy="65" r="5"/><text x="390" y="92" text-anchor="middle">IV. HER LAUGH</text></g></a>
+ <a href="#message5" class="star-link" aria-label="Open The yes"><g class="star"><circle class="halo" cx="510" cy="125" r="17"/><circle class="core" cx="510" cy="125" r="5"/><text x="510" y="152" text-anchor="middle">V. THE YES</text></g></a>
+ <a href="#message6" class="star-link" aria-label="Open The distance"><g class="star"><circle class="halo" cx="650" cy="75" r="17"/><circle class="core" cx="650" cy="75" r="5"/><text x="650" y="102" text-anchor="middle">VI. THE DISTANCE</text></g></a>
+ <a href="#message7" class="star-link" aria-label="Open Choosing you"><g class="star"><circle class="halo" cx="205" cy="315" r="17"/><circle class="core" cx="205" cy="315" r="5"/><text x="205" y="345" text-anchor="middle">VII. CHOOSING YOU</text></g></a>
+ <a href="#message8" class="star-link" aria-label="Open Little things"><g class="star"><circle class="halo" cx="335" cy="265" r="17"/><circle class="core" cx="335" cy="265" r="5"/><text x="335" y="292" text-anchor="middle">VIII. LITTLE THINGS</text></g></a>
+ <a href="#message9" class="star-link" aria-label="Open What you carry"><g class="star"><circle class="halo" cx="455" cy="350" r="17"/><circle class="core" cx="455" cy="350" r="5"/><text x="455" y="380" text-anchor="middle">IX. WHAT YOU CARRY</text></g></a>
+ <a href="#message10" class="star-link" aria-label="Open Today"><g class="star"><circle class="halo" cx="590" cy="270" r="17"/><circle class="core" cx="590" cy="270" r="5"/><text x="590" y="297" text-anchor="middle">X. TODAY</text></g></a>
+ <a href="#message11" class="star-link" aria-label="Open Someday"><g class="star"><circle class="halo" cx="705" cy="330" r="17"/><circle class="core" cx="705" cy="330" r="5"/><text x="705" y="360" text-anchor="middle">XI. SOMEDAY</text></g></a>
+ <a href="#message12" class="star-link" aria-label="Open My vow"><g class="star"><circle class="halo" cx="400" cy="205" r="17"/><circle class="core" cx="400" cy="205" r="5"/><text x="400" y="232" text-anchor="middle">XII. MY VOW</text></g></a>
+</svg>
+</div>
+<div class="progress">TWELVE STARS · READ EACH ONE TO REVEAL THE LAST</div>
+
+<section class="card message-card" id="message1"><div class="number">STAR 01 OF 12</div><h2>The beginning</h2><p>I was tired from life, and I wanted to add someone random. So I searched for my favourite name, Brooke, and found you. Something about your profile caught my eye, and I added you without knowing what that tiny decision would become. We started talking, you told me about your cousin Demonica who always bothered you, and somehow I felt like I had known you for a very long time. Then I saw your picture. I remember staring at it for a whole minute, just admiring how beautiful this girl was. I had no idea that this stranger would become my favourite person.</p><label class="read-check"><input id="read1" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message2"><div class="number">STAR 02 OF 12</div><h2>Her eyes</h2><p>Your hazel eyes. Those beautiful, round doe eyes that are so unbelievably cute. I could look at them for the longest time and still find something new to admire. They're one of those little details about you that I don't think I'll ever get tired of.</p><label class="read-check"><input id="read2" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message3"><div class="number">STAR 03 OF 12</div><h2>Her soul</h2><p>I love how genuine you are. How kind, how religious, how gentle and warm and welcoming. I love the way you love me, so openly and purely. You're comforting in a way I can't quite explain, and you're beautiful from the inside out. Your heart is one of my favourite things in this entire world.</p><label class="read-check"><input id="read3" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message4"><div class="number">STAR 04 OF 12</div><h2>Her laugh</h2><p>Hearing you laugh makes me laugh and smile like a child. You have the prettiest laugh I've ever heard on a human being. It is one of those sounds that can make an ordinary moment feel like the happiest place in the world.</p><label class="read-check"><input id="read4" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message5"><div class="number">STAR 05 OF 12</div><h2>The yes</h2><p>There are endless moments I could keep here, but I'll never forget January 1, when I asked you to be my girlfriend and you said yes. It was the most magical moment of my life. And I'll always remember our first call, hearing your voice and laugh for the first time, both of us laughing until our stomachs hurt. It was so beautiful, so natural, and so much fun.</p><label class="read-check"><input id="read5" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message6"><div class="number">STAR 06 OF 12</div><h2>The distance</h2><p>Being apart from you is hard. I wish I could reach for your hand instead of a screen, but distance has never made my love or care for you any less. If anything, it reminds me how real this is. I didn't fall in love with your body or simply with how you look. I fell in love with you: with who you are, with your heart, and with the person I get to know more every day.</p><label class="read-check"><input id="read6" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message7"><div class="number">STAR 07 OF 12</div><h2>Choosing you</h2><p>Hard times come and go, but what made me choose you is that, despite everything we've been through, I still believe in the girl you are. Your loyalty, your pure and simple heart, the person you are when nobody is watching. I genuinely love you. That's why I choose you, and why I keep choosing you.</p><label class="read-check"><input id="read7" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message8"><div class="number">STAR 08 OF 12</div><h2>Little things</h2><p>Your baby voice, the way you act like a baby, the way you ask me for cuddles on calls. You're so adorable. You tell me you love me all day, all the time, and honestly, every little habit of yours becomes my favourite thing. I don't think you realise how much happiness you bring me just by being yourself.</p><label class="read-check"><input id="read8" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message9"><div class="number">STAR 09 OF 12</div><h2>What you carry</h2><p>Something I notice, even when you try to hide it, is how much you worry and stress. Sometimes you carry what feels like the weight of the whole world without showing anyone, even me. And somehow, through all of that, you still manage to be kind, warm, and beautifully yourself. I hope you remember that you don't always have to be strong with me. You deserve comfort, too.</p><label class="read-check"><input id="read9" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message10"><div class="number">STAR 10 OF 12</div><h2>Today</h2><p>Today, you mean the world to me. You're the most important and lovely person in my life, and I don't see that changing. I love you limitlessly, no matter how far away you are. The very essence of who I am loves every part of who you are. I hope you never have to question how precious you are to me.</p><label class="read-check"><input id="read10" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message11"><div class="number">STAR 11 OF 12</div><h2>Someday</h2><p>I dream of growing with you. Not only the big milestones, but the little things: watching movies and eating popcorn on the sofa, going on long walks, brushing your hair, holding you close, and telling you how beautiful you are a hundred times. I dream of marrying you and being beside you through the ups and downs of life. I want all the ordinary days with you, too.</p><label class="read-check"><input id="read11" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+<section class="card message-card" id="message12"><div class="number">STAR 12 OF 12</div><h2>My vow</h2><p>I promise to love and cherish you. I will keep showing up for you, and I will never stop trying to make you feel loved. I will not treat your heart carelessly. I will be there for you, because you have been there for me. I will love you through every season, and I will always look forward to discovering more parts of you. This is not just a feeling I have today. It is a promise I want to keep making.</p><label class="read-check"><input id="read12" type="checkbox"> I have read this star</label><a class="back" href="#constellation">Back to the stars ↑</a></section>
+
+<section class="final" id="final">
+ <div class="eyebrow">The last star · My promise to you</div>
+ <h2>Among every star, I choose you.</h2>
+ <p>My love,
+
+If I could make one vow beneath this endless universe, it would be this: I will love you and cherish you for as long as I am here. I will never stop being the person who wants to make you feel loved, safe, valued, and adored. I will never choose to treat your heart carelessly. I will be there for you, through the easy days and the difficult ones, just as you have been there for me.
+
+From that first December, when I searched for a name I loved and somehow found you, to every day still waiting for us, my feelings have been genuine. I want to keep discovering you: every little habit, every thought you haven't told me, every dream, every worry, every new part of the person you are becoming. I don't want to love only the parts of you I already know. I want the privilege of learning you for a lifetime.
+
+You have made me happier than I know how to explain. And now, more than anything, I want to spend my life giving some of that happiness back to you. I dream of the ordinary things with you: movie nights and popcorn, long walks, brushing your hair, holding you close and reminding you how beautiful you are. I dream of growing beside you, building a home, getting married, and choosing each other through every season life brings.
+
+Distance cannot make what I feel less real. I fell in love with who you are, with your heart, your gentleness, your warmth, your faith, and the way you make even an ordinary moment feel special. I will keep looking forward to you, in every tomorrow I am lucky enough to have.
+
+From the first of December we spoke, until the very end of my days, I want you to know that my love for you is sincere, wholehearted, and yours. I choose you, Brooke. Not just once, but in all the little ways, every day.
+
+I love you beyond what this little sky could ever hold.</p>
+ <div class="signature">Always yours.</div>
+</section>
+<footer>MADE OF DISTANCE, MEMORY, AND A LOVE THAT LOOKS UP AT THE SAME SKY</footer>
+</main>
+
+
+</body>
+</html>
